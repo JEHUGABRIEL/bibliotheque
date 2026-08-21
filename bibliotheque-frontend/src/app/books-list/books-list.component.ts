@@ -1,16 +1,19 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { Books } from '../_model/books'
+import { NgFor } from '@angular/common';
+import { Books } from '../_model/books';
 import { BooksService } from '../_service/books.service';
 
 @Component({
   selector: 'app-books-list',
+  standalone: true,
+  imports: [NgFor],
   templateUrl: './books-list.component.html',
   styleUrls: ['./books-list.component.css']
 })
-export class BooksListComponent implements OnInit {
+export class BooksListComponent {
 
-  books: Books[];
+  books: Books[] = [];
 
   constructor(private booksService: BooksService,
     private router: Router) { }

@@ -1,17 +1,19 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { FormsModule } from '@angular/forms';
 import { Books } from '../_model/books';
 import { BooksService } from '../_service/books.service';
 
 @Component({
   selector: 'app-update-book',
+  standalone: true,
+  imports: [FormsModule],
   templateUrl: './update-book.component.html',
   styleUrls: ['./update-book.component.css']
 })
-export class UpdateBookComponent implements OnInit {
+export class UpdateBookComponent {
 
-  bookId: number;
+  bookId!: number;
   book: Books = new Books();
   constructor(private booksService: BooksService,
     private route: ActivatedRoute,
@@ -21,7 +23,7 @@ export class UpdateBookComponent implements OnInit {
     this.bookId = this.route.snapshot.params['bookId'];
     this.booksService.getBookById(this.bookId).subscribe(data => {
       this.book = data;
-    })
+    });
   }
 
   onSubmit() {

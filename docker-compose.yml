@@ -1,0 +1,16 @@
+services:
+  postgres:
+    container_name: bibliotheque-db
+    image: postgres:15
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Mentalist1986
+      POSTGRES_DB: bibliotheque
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

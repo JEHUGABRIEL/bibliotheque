@@ -1,21 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { Users } from '../_model/users';
 import { UsersService } from '../_service/users.service';
 
 @Component({
   selector: 'app-registration',
+  standalone: true,
+  imports: [FormsModule],
   templateUrl: './registration.component.html',
   styleUrls: ['./registration.component.css']
 })
-export class RegistrationComponent implements OnInit {
+export class RegistrationComponent {
 
   user: Users = new Users();
   constructor(private usersService: UsersService,
     private router: Router) { }
-
-  ngOnInit(): void {
-  }
 
   saveUser() {
     this.usersService.createUser(this.user).subscribe(data => {
