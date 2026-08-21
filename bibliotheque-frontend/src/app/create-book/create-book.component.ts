@@ -1,21 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { Books } from '../_model/books';
 import { BooksService } from '../_service/books.service';
 
 @Component({
   selector: 'app-create-book',
+  standalone: true,
+  imports: [FormsModule],
   templateUrl: './create-book.component.html',
   styleUrls: ['./create-book.component.css']
 })
-export class CreateBookComponent implements OnInit {
+export class CreateBookComponent {
 
   book: Books = new Books();
   constructor(private booksService: BooksService,
     private router: Router) { }
-
-  ngOnInit(): void {
-  }
 
   saveBook() {
     this.booksService.createBook(this.book).subscribe(data => {

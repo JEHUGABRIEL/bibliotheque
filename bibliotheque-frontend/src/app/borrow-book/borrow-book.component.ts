@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { NgFor } from '@angular/common';
 import { Books } from '../_model/books';
 import { Borrow } from '../_model/borrow';
 import { BooksService } from '../_service/books.service';
@@ -7,20 +8,24 @@ import { UserAuthService } from '../_service/user-auth.service';
 
 @Component({
   selector: 'app-borrow-book',
+  standalone: true,
+  imports: [NgFor],
   templateUrl: './borrow-book.component.html',
   styleUrls: ['./borrow-book.component.css']
 })
-export class BorrowBookComponent implements OnInit {
+export class BorrowBookComponent {
 
-  books: Books[];
+  books: Books[] = [];
+  userId: number;
+  borrow: Borrow = new Borrow();
 
   constructor(
     private booksService: BooksService,
     private userAuthService: UserAuthService,
     private borrowService: BorrowService,
-  ) { }
-
-  userId = this.userAuthService.getUserId();
+  ) {
+    this.userId = this.userAuthService.getUserId();
+  }
 
   ngOnInit(): void {
     this.getBooks();
@@ -31,8 +36,6 @@ export class BorrowBookComponent implements OnInit {
       this.books = data;
     });
   }
-
-  borrow: Borrow = new Borrow();
 
   borrowBook(bookId: number) {
     this.borrow.bookId = bookId;
